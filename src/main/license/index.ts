@@ -223,6 +223,10 @@ function reject(reply: ServerReply): LicenseStatus {
 
 /** Valida a chave guardada no servidor. */
 export async function checkLicense(): Promise<LicenseStatus> {
+  // Modo dev (npm run dev / Iniciar Assistente.bat): abre sem pedir licença. O instalador continua exigindo.
+  if (!app.isPackaged) {
+    return setStatus({ state: 'valid', message: 'Modo dev: licença dispensada.', lifetime: true, statusLabel: 'Modo dev' })
+  }
   if (!API_KEY) {
     return setStatus({ state: 'unconfigured', message: 'Esta cópia da Yui foi compilada sem os dados do servidor de licenças.' })
   }
